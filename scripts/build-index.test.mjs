@@ -10,6 +10,7 @@ import { buildIndex } from './build-index.mjs';
 const SCRIPT = fileURLToPath(new URL('./build-index.mjs', import.meta.url));
 const SAMPLE = fileURLToPath(new URL('../site/fixtures/marketplace', import.meta.url));
 const GITHUB = 'https://github.com/vkiriushkin/dev-digest-ai-marketplace';
+const CHANGELOG = '# Changelog\n\n## 1.0.0\n';
 
 const sample = buildIndex(SAMPLE);
 const json = (files, name) => JSON.parse(files.get(name) ?? assert.fail(`no file ${name}`));
@@ -31,6 +32,7 @@ function marketplace(t, { manifest = {}, entry = {}, files = {} } = {}) {
   });
   write(root, 'plugins/demo/.claude-plugin/plugin.json', { name: 'demo', version: '1.0.0', ...manifest });
   write(root, 'plugins/demo/README.md', '# demo');
+  write(root, 'plugins/demo/CHANGELOG.md', CHANGELOG);
   for (const [path, content] of Object.entries(files)) write(root, `plugins/demo/${path}`, content);
   return root;
 }
@@ -416,6 +418,7 @@ test('AC-14: other plugins include indirect ones, each once, also in a circle', 
   });
   for (const [name, list] of Object.entries(dependencies)) {
     write(root, `plugins/${name}/README.md`, name);
+    write(root, `plugins/${name}/CHANGELOG.md`, CHANGELOG);
     write(root, `plugins/${name}/.claude-plugin/plugin.json`, { name, version: '1.0.0', dependencies: list });
   }
   assert.deepEqual(detail(buildIndex(root), 'plugins/demo').facts.otherPlugins.map((p) => p.name), ['b', 'c']);
