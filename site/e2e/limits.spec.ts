@@ -33,10 +33,10 @@ test.describe('500 artifacts', () => {
   const MAX_MS = 100;
   const TRIES = 5;
   /**
-   * The limit is for a mid-range laptop. The machines of the developers and of GitHub Actions are about two times
-   * faster, so the browser runs two times slower here. Without this, the test does not see a real problem.
+   * The time of `referenceWork` on a mid-range laptop: two times the time of an Apple M5. The limit is for such a
+   * laptop, and the machines of GitHub Actions differ a lot. So the test compares each time with this work.
    */
-  const SLOWER = 2;
+  const LAPTOP_WORK_MS = 80;
 
   let folder: string;
   let server: Server;
@@ -126,28 +126,33 @@ test.describe('500 artifacts', () => {
   ] as const;
 
   test('Performance: results change within 100 ms after the last key', async ({ page }) => {
+    test.setTimeout(90_000); // on a slow machine
     await page.goto(address);
     await expect(results(page)).toHaveText(`${ARTIFACTS} results`);
-    const browser = await page.context().newCDPSession(page);
-    await browser.send('Emulation.setCPUThrottlingRate', { rate: SLOWER });
     const best = new Map<string, number>();
     for (const [name, before, after] of CHANGES) {
       const old = await cardsFor(page, before);
       const expected = await cardsFor(page, after);
       expect(old, name).not.toBe(expected);
       const times: number[] = [];
+      const work: number[] = [];
       for (let i = 0; i < TRIES; i++) {
         await field(page).fill(before);
         await expect.poll(() => page.evaluate(listCards)).toBe(old);
+        work.push(await page.evaluate(referenceWork));
         times.push(await timeOfChange(page, after, expected));
       }
-      times.sort((a, b) => a - b);
-      best.set(name, times[0]);
+      // Other programs on the machine only add time. So the best try shows the time of the site itself, and one slow
+      // moment does not fail the test.
+      const onLaptop = (Math.min(...times) * LAPTOP_WORK_MS) / Math.min(...work);
+      best.set(name, onLaptop);
       const all = times.map((time) => time.toFixed()).join(', ');
-      note(`${name} (${await results(page).textContent()}): ${all} ms`);
+      const reference = Math.min(...work).toFixed(1);
+      note(
+        `${name} (${await results(page).textContent()}): ${onLaptop.toFixed()} ms on a mid-range laptop ` +
+          `(here ${all} ms, reference work ${reference} ms)`,
+      );
     }
-    // Other programs on the machine only add time. So the best try shows the time of the site itself, and one slow
-    // moment does not fail the test.
     for (const [name, time] of best) expect(time, name).toBeLessThanOrEqual(MAX_MS);
   });
 
@@ -187,6 +192,29 @@ test.describe('500 artifacts', () => {
     return time;
   }
 });
+
+/**
+ * Runs in the page. The same kind of work as a change of the results: it creates elements with text and computes their
+ * places. Returns the best time in milliseconds.
+ */
+function referenceWork(): number {
+  const times = Array.from({ length: 5 }, () => {
+    const start = performance.now();
+    const box = document.createElement('div');
+    for (let i = 0; i < 1500; i++) {
+      const item = document.createElement('p');
+      item.textContent = `Text number ${i} for a line that is longer than its box and breaks. `.repeat(3);
+      box.append(item);
+    }
+    box.style.width = '300px';
+    document.body.append(box);
+    box.getBoundingClientRect();
+    const time = performance.now() - start;
+    box.remove();
+    return time;
+  });
+  return Math.min(...times);
+}
 
 /** Runs in the page. */
 function listCards(): string {
