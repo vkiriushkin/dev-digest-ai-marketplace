@@ -9,9 +9,10 @@ These skills come from other repositories. All of them use the MIT licence. Some
 | `postgresql-table-design` | [wshobson/agents](https://github.com/wshobson/agents) | Copyright (c) 2024 Seth Hobson |
 | `typescript-expert` | [sickn33/agentic-awesome-skills](https://github.com/sickn33/agentic-awesome-skills) | Copyright (c) 2026 Antigravity User |
 | `zod` | [pproenca/dot-skills](https://github.com/pproenca/dot-skills) | Copyright (c) 2025 |
-
-The origin of these skills is **not recorded**. Find it before this repository becomes public:
-`react-best-practices`, `react-testing-library`, `security`, `mermaid-diagram`.
+| `react-best-practices` | [ai-agentic-engineering-neo/dev-digest](https://github.com/ai-agentic-engineering-neo/dev-digest) | Copyright (c) 2026 Ivan Lapa |
+| `react-testing-library` | [ai-agentic-engineering-neo/dev-digest](https://github.com/ai-agentic-engineering-neo/dev-digest) | Copyright (c) 2026 Ivan Lapa |
+| `security` | [ai-agentic-engineering-neo/dev-digest](https://github.com/ai-agentic-engineering-neo/dev-digest) | Copyright (c) 2026 Ivan Lapa |
+| `mermaid-diagram` | [ai-agentic-engineering-neo/dev-digest](https://github.com/ai-agentic-engineering-neo/dev-digest) | Copyright (c) 2026 Ivan Lapa |
 
 ## MIT licence
 
