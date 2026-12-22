@@ -32,6 +32,11 @@ test.describe('500 artifacts', () => {
   const MAX_BYTES = 1_000_000;
   const MAX_MS = 100;
   const TRIES = 5;
+  /**
+   * The limit is for a mid-range laptop. The machines of the developers and of GitHub Actions are about two times
+   * faster, so the browser runs two times slower here. Without this, the test does not see a real problem.
+   */
+  const SLOWER = 2;
 
   let folder: string;
   let server: Server;
@@ -70,15 +75,16 @@ test.describe('500 artifacts', () => {
 
   /** Opens a page with an empty browser cache. Returns the bytes on the network, with the headers. */
   async function firstLoad(page: Page, url: string, ready: () => Promise<void>) {
-    const files = new Map<string, number>();
-    page.on('requestfinished', async (request) => {
-      const { responseBodySize, responseHeadersSize } = await request.sizes();
-      files.set(new URL(request.url()).pathname.replace(BASE, ''), responseBodySize + responseHeadersSize);
+    const finished: Promise<[string, number]>[] = [];
+    page.on('requestfinished', (request) => {
+      const name = new URL(request.url()).pathname.replace(BASE, '');
+      finished.push(request.sizes().then((sizes) => [name, sizes.responseBodySize + sizes.responseHeadersSize]));
     });
     await page.goto(url);
     await ready();
     await page.evaluate(() => document.fonts.ready);
     await page.waitForLoadState('networkidle');
+    const files = new Map(await Promise.all(finished));
     const total = [...files.values()].reduce((sum, size) => sum + size, 0);
     return { files, total };
   }
@@ -122,6 +128,8 @@ test.describe('500 artifacts', () => {
   test('Performance: results change within 100 ms after the last key', async ({ page }) => {
     await page.goto(address);
     await expect(results(page)).toHaveText(`${ARTIFACTS} results`);
+    const browser = await page.context().newCDPSession(page);
+    await browser.send('Emulation.setCPUThrottlingRate', { rate: SLOWER });
     const best = new Map<string, number>();
     for (const [name, before, after] of CHANGES) {
       const old = await cardsFor(page, before);
