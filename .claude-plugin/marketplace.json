@@ -1,0 +1,9 @@
+{
+  "name": "dev-digest-ai-marketplace",
+  "description": "Claude Code plugins that grew out of the DevDigest project",
+  "owner": {
+    "name": "vkiriushkin",
+    "url": "https://github.com/vkiriushkin"
+  },
+  "plugins": []
+}
