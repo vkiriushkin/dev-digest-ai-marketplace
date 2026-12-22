@@ -1,0 +1,28 @@
+# dev-digest-ai-marketplace
+
+A Claude Code plugin marketplace. The catalog is `.claude-plugin/marketplace.json`.
+Each plugin lives in `plugins/<plugin>/`. A folder without `plugin.json` is a planned plugin.
+
+## Commands
+
+- `node scripts/check.mjs --base origin/main` — all checks. Run it before every commit.
+- `node --test scripts/check.test.mjs` — tests of the check script.
+- `claude --plugin-dir plugins/<plugin>` — try a plugin in one session, without installing it.
+
+## Read when
+
+- You add or change a plugin → `CONTRIBUTING.md` (steps, manifest fields, dependency rules).
+- You write a skill, agent, hook or MCP config → `docs/PLUGIN-GUIDELINES.md`.
+- You choose a version, make a release or roll back → `docs/RELEASES.md`.
+- You add a hook or a script, or a release is unsafe → `docs/SECURITY.md`.
+- You change a component name or description → `docs/COST-BASELINE.md`.
+- You work on the catalog site → `docs/SITE-SPEC.md`.
+
+## Easy to get wrong
+
+- `version` is only in `plugin.json`. Increase it in every PR that changes the plugin.
+- Plugin agents ignore `hooks`, `permissionMode`, `mcpServers` and `initialPrompt`. A guard there does nothing.
+- A plugin cannot use files outside its folder. Use `"${CLAUDE_PLUGIN_ROOT}"/...`.
+- Plugin names are permanent.
+
+Keep each rule in one place: the pages above. Do not copy them here.

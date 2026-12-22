@@ -1,0 +1,8 @@
+# GitHub asks these owners to review each pull request.
+# The last matching line wins, so put more specific paths lower.
+# A review is only required when a ruleset for `main` says so: see docs/SECURITY.md.
+
+* @vkiriushkin
+
+# Give a plugin its own owner like this:
+# /plugins/research-tools/ @some-user
