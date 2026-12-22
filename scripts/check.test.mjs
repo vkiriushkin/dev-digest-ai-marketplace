@@ -90,6 +90,14 @@ test('rejects names of one project, but not the marketplace name', (t) => {
   assert.match(checkFiles(root).join(), /README\.md:2: names one project/);
 });
 
+test('the notices can name the source project, but cannot hold a secret', (t) => {
+  const root = marketplace(t);
+  write(root, 'plugins/demo/THIRD-PARTY-NOTICES.md', 'From https://github.com/someone/dev-digest\n');
+  assert.deepEqual(checkFiles(root), []);
+  write(root, 'plugins/demo/THIRD-PARTY-NOTICES.md', `ghp_${'a'.repeat(36)}\n`);
+  assert.match(checkFiles(root).join(), /THIRD-PARTY-NOTICES\.md:1: contains/);
+});
+
 test('rejects skills and commands that approve their own tools', (t) => {
   const root = marketplace(t);
   write(root, 'plugins/demo/skills/a/SKILL.md', '---\nname: a\n---\nallowed-tools: in the body is fine\n');
