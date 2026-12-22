@@ -41,13 +41,12 @@ Do not put a secret or the details of an attack in a public issue. Write to the 
 
 ## Repository settings (for the owner)
 
-`CODEOWNERS` only asks for a review. To require it, create a ruleset for `main` in **Settings → Rules → Rulesets**:
+The ruleset `Protect main` protects the branch `main`. See it in **Settings → Rules → Rulesets**:
 
-- Require a pull request, with a review from Code Owners.
-- Require the status checks `validate`, `build-site` and `test-site`. The last two check the catalog site.
-- Block force pushes and deletion.
+- Changes come only through a pull request. It needs no approval.
+- The status checks `validate`, `build-site` and `test-site` must pass. The last two check the catalog site.
+- Force pushes and deletion are blocked.
+- Nobody can bypass these rules, not even the owner.
 
-Two limits:
-
-- For a private repository, rulesets need a paid GitHub plan. For a public repository, they are free.
-- You cannot approve your own PR. While there is one owner, add this owner to the bypass list, or no PR can be merged.
+`CODEOWNERS` only asks for a review. The ruleset does not require it, because there is one owner, and you cannot approve
+your own PR. When there is a second owner, change the ruleset: require 1 approval and a review from Code Owners.
