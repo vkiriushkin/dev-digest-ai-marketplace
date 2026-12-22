@@ -1,0 +1,6 @@
+{
+  "name": "untrusted-text",
+  "version": "1.0.0",
+  "description": "Text that tries to do more than text can do",
+  "author": { "name": "Sample owner" }
+}
