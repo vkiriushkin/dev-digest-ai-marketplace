@@ -29,6 +29,7 @@ How to write a plugin that works on another person's machine. For the steps and 
 - Claude Code copies the plugin folder to a cache. Files outside the folder are not there.
 - For files of the plugin, use `"${CLAUDE_PLUGIN_ROOT}"/...`. Keep the quotes: the path can have spaces.
 - For saved state, use `${CLAUDE_PLUGIN_DATA}`. The plugin folder changes with every version.
+- For temporary files that Bash writes, use `$TMPDIR`. A sandboxed session cannot write outside the project.
 - Do not use absolute paths such as `/Users/name/...`.
 
 ## Agents and guards

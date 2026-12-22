@@ -57,6 +57,7 @@ Then run `/reload-plugins` in an open session, or start a new one.
 | `plugins/<plugin>/` | One folder per plugin |
 | `shared/agent-guard/` | The guard code that three plugins copy |
 | `tests/` | Tests of the plugin scripts. They are not installed |
+| `evals/` | Checks of how the agents behave. They use a model and are not installed |
 | `scripts/check.mjs` | All checks. CI (GitHub Actions) runs the same script |
 | `docs/` | Guidelines, security, releases, token cost, site spec |
 | `CODEOWNERS` | Who reviews changes |

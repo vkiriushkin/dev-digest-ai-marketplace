@@ -14,6 +14,7 @@ This page takes you from an idea to a pull request (PR). You need Node.js 22 or 
 | Helper scripts | `plugins/<plugin>/scripts/` |
 | The plugin's documentation | `plugins/<plugin>/README.md` |
 | The plugin's versions | `plugins/<plugin>/CHANGELOG.md` |
+| Evals (checks of how its agents behave) | `evals/<plugin>/<case>/` ([evals/README.md](evals/README.md)) |
 | Tests of its scripts | `tests/<name>.test.mjs` (not installed with the plugin) |
 | The catalog entry | `.claude-plugin/marketplace.json` |
 

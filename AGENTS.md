@@ -16,6 +16,7 @@ Each plugin lives in `plugins/<plugin>/`. A folder without `plugin.json` is a pl
 - You write a skill, agent, hook or MCP config → `docs/PLUGIN-GUIDELINES.md`.
 - You choose a version, make a release or roll back → `docs/RELEASES.md`.
 - You add a hook or a script, or a release is unsafe → `docs/SECURITY.md`.
+- You change the instructions of an agent or a skill → `evals/README.md`. Evals cost money: ask the user before you run them.
 - You change a component name or description → `docs/COST-BASELINE.md`.
 - You work on the catalog site → `docs/SITE-SPEC.md`.
 

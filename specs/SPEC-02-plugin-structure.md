@@ -75,6 +75,7 @@ In the plugin it loads none at the start. The others depend on the project's sta
 ```text
 shared/agent-guard/            the one source of the guard code
 tests/                         tests of the plugin scripts (not installed)
+evals/sdd-engineering/         evals of its agents and skills (not installed)
 plugins/
   engineering-paved-path/
     .claude-plugin/plugin.json
@@ -195,6 +196,7 @@ Documentation and checks:
 - AC-14: Each plugin SHALL have a README that says what it does, how to install it, how to use it with examples, what is inside, what it needs, and its limits.
 - AC-11: IF the version in `plugin.json` has no section in `CHANGELOG.md`, THEN `scripts/check.mjs` SHALL report an error.
 - AC-12: IF a copy of the guard differs from `shared/agent-guard/`, THEN `scripts/check.mjs` SHALL report an error.
+- AC-15: Each of `spec-creator`, `implementation-planner`, `implementer`, `plan-verifier`, `run-plan` and `workflow-retro` SHALL have at least one eval case.
 - AC-13: Each plugin SHALL have fewer than 2,000 always-on tokens ([docs/COST-BASELINE.md](../docs/COST-BASELINE.md)).
 
 ## Risks
@@ -207,17 +209,18 @@ Documentation and checks:
 
 ## Decisions and open questions
 
-Decided by the user: `architecture-review` depends on `engineering-paved-path`; no DevDigest names or paths in any plugin; a full README for each plugin.
+Decided by the user: `architecture-review` depends on `engineering-paved-path`; no DevDigest names or paths in any plugin; a full README for each plugin; evals for `sdd-engineering`.
+
+Confirmed by the slides: the plugin names; `run-plan` and `workflow-retro` are two skills; `^1.0.0` for all dependencies.
 
 Used as defaults, because the user started the work without another answer. Each one is easy to change before the first release:
 
-- "Skill Run (workflow retro)" means `run-plan` and `workflow-retro`. `plan-spec` is added, because `run-plan` needs its plan.
+- `plan-spec` is added, because `run-plan` needs its plan.
 - `test-writer` and `doc-writer` are in `sdd-engineering`, because `run-plan` starts them.
-- The plugin name is `architecture-review`. The agent name is `architecture-reviewer`. Names are permanent after the release.
 - `brainstorm` is not in `research-tools`. It can come in version `1.1.0`.
 - `next-best-practices` is left out. Its source, [vercel-labs/next-skills](https://github.com/vercel-labs/next-skills), has no licence.
 
 Open:
 
 - [NEEDS CLARIFICATION: Where do `react-best-practices`, `react-testing-library`, `security` and `mermaid-diagram` come from? Their origin is not recorded. Find it before the repository becomes public.]
-- [NEEDS CLARIFICATION: Do the plugin contents match the screenshots? They were not available.]
+- [NEEDS CLARIFICATION: The slides name a Next.js skill. Get permission for `next-best-practices`, or write our own?]

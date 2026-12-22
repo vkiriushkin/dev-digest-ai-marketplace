@@ -9,6 +9,7 @@
 - [ ] `CHANGELOG.md` has a section for this version.
 - [ ] `node --test scripts/check.test.mjs "tests/*.test.mjs"` and `node scripts/check.mjs --base origin/main` pass.
 - [ ] I tried the plugin in Claude Code.
+- [ ] If the instructions of an agent or a skill changed, I ran its evals (`evals/README.md`).
 - [ ] The plugin's `README.md` and the root `README.md` are up to date.
 - [ ] `docs/COST-BASELINE.md` is up to date.
 - [ ] There are no secrets and no absolute paths (`docs/SECURITY.md`).

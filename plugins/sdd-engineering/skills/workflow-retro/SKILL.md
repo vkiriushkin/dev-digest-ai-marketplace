@@ -64,15 +64,15 @@ combined total.
 
 ## Step 1 — numbers
 
-Create the folder first: `mkdir -p "${CLAUDE_PLUGIN_DATA}/retro"`. Run from the
+Create the folder first: `mkdir -p "${TMPDIR:-/tmp}/retro"`. Run from the
 project root, with every picked session id (`ID1 ID2 …`) and a
 short `<slug>` of the feature (`run-plan-plan-03`):
 
 ```bash
-node "${CLAUDE_PLUGIN_ROOT}/scripts/retro-metrics.mjs" <ID1> <ID2> --json "${CLAUDE_PLUGIN_DATA}/retro/<slug>.json" --md > "${CLAUDE_PLUGIN_DATA}/retro/<slug>.md"
+node "${CLAUDE_PLUGIN_ROOT}/scripts/retro-metrics.mjs" <ID1> <ID2> --json "${TMPDIR:-/tmp}/retro/<slug>.json" --md > "${TMPDIR:-/tmp}/retro/<slug>.md"
 ```
 
-Then read `${CLAUDE_PLUGIN_DATA}/retro/<slug>.md`. With several sessions
+Then read this Markdown file. With several sessions
 it starts with a "Sessions" table (cost and share of each session) and the
 combined "Cost by agent type", then one section per session. It ends with a
 ` ```json retro-summary ` block: keep it, it goes into the report as is.
