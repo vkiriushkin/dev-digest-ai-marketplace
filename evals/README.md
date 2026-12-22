@@ -75,7 +75,9 @@ evals/<plugin>/<case>/
 
 1. Copy a case folder and change it. Keep `plugins:` in `prompt.md`: the plugin and all plugins that it needs.
 2. Use a `regex`, `file_exists`, `tool_used` or `tool_order` grader when you can. They are free and always give the same
-   answer. Use `llm` only for a question that needs a reader, with clear `PASS if` and `FAIL if` lines.
+   answer. Use `llm` only for a question that needs a reader, with clear `PASS if` and `FAIL if` lines, one question
+   and a short text. For a whole spec or plan, use one `regex` for each thing that must be there: on long files the
+   judges disagree.
 3. Test the opposite too: an agent that must stop is as important as an agent that must work.
 4. Run `node --test tests/evals.test.mjs`. It builds each project and checks names and patterns, without a model.
 
