@@ -20,6 +20,7 @@ function marketplace(t, entry = {}) {
   });
   write(root, 'plugins/demo/.claude-plugin/plugin.json', { name: 'demo', version: '1.9.0' });
   write(root, 'plugins/demo/README.md', '# demo');
+  write(root, 'plugins/demo/CHANGELOG.md', '# Changelog\n\n## 1.9.0 (2026-01-01)\n');
   write(root, 'plugins/demo/agents/reviewer.md', '---\nname: reviewer\n---\nhooks: in the body are fine\n');
   return root;
 }
@@ -79,6 +80,33 @@ test('rejects secrets and absolute home paths', (t) => {
   assert.equal(errors.length, 2);
   assert.match(errors[0], /a\.sh:2: contains a GitHub token/);
   assert.match(errors[1], /a\.sh:3: contains an absolute home path/);
+});
+
+test('rejects names of one project, but not the marketplace name', (t) => {
+  const root = marketplace(t);
+  write(root, 'plugins/demo/README.md', 'claude plugin install demo@dev-digest-ai-marketplace\n');
+  assert.deepEqual(checkFiles(root), []);
+  write(root, 'plugins/demo/README.md', 'ok\nimport from @devdigest/shared\n');
+  assert.match(checkFiles(root).join(), /README\.md:2: names one project/);
+});
+
+test('requires a changelog section for the version', (t) => {
+  const root = marketplace(t);
+  write(root, 'plugins/demo/CHANGELOG.md', '# Changelog\n\n## 1.9.01\n');
+  assert.match(checkFiles(root).join(), /no section "## 1\.9\.0"/);
+  rmSync(join(root, 'plugins/demo/CHANGELOG.md'));
+  assert.match(checkFiles(root).join(), /CHANGELOG\.md is missing/);
+});
+
+test('requires guard copies to be equal to the source', (t) => {
+  const root = marketplace(t);
+  write(root, 'shared/agent-guard/guard.mjs', 'a');
+  assert.deepEqual(checkFiles(root), []);
+  write(root, 'plugins/demo/scripts/agent-guard/guard.mjs', 'a');
+  assert.deepEqual(checkFiles(root), []);
+  write(root, 'plugins/demo/scripts/agent-guard/extra.mjs', 'a');
+  write(root, 'plugins/demo/scripts/agent-guard/guard.mjs', 'b');
+  assert.equal(checkFiles(root).filter((e) => e.includes('differs from')).length, 2);
 });
 
 // No real .env files here: the Claude Code sandbox can block access to them.

@@ -1,0 +1,14 @@
+{
+  "name": "research-tools",
+  "version": "1.0.0",
+  "description": "A read-only agent that finds facts in a repository or in external docs and proves each one",
+  "author": {
+    "name": "vkiriushkin",
+    "url": "https://github.com/vkiriushkin"
+  },
+  "keywords": [
+    "research",
+    "read-only",
+    "agent"
+  ]
+}

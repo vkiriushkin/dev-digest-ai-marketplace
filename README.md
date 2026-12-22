@@ -5,14 +5,22 @@ A plugin is a folder with skills, agents, hooks or MCP servers that installs as 
 
 ## Plugins
 
-No plugin is released yet. These are planned:
+| Plugin | What it does | Needs |
+|---|---|---|
+| [sdd-engineering](plugins/sdd-engineering/README.md) | Spec-Driven Development: spec, plan, code, tests, check | the three plugins below |
+| [architecture-review](plugins/architecture-review/README.md) | Reviews a change against architecture rules | `engineering-paved-path` |
+| [research-tools](plugins/research-tools/README.md) | A read-only agent that finds facts and proves them | none |
+| [engineering-paved-path](plugins/engineering-paved-path/README.md) | Best practices for a TypeScript stack, as skills | none |
 
-| Plugin | What it will do |
-|---|---|
-| [engineering-paved-path](plugins/engineering-paved-path/README.md) | Best practices for a TypeScript stack |
-| [research-tools](plugins/research-tools/README.md) | Read-only agents that find facts and compare options |
-| [architecture-review](plugins/architecture-review/README.md) | Reviews a change against architecture rules |
-| [sdd-engineering](plugins/sdd-engineering/README.md) | Spec-Driven Development: spec, plan, code, check |
+```mermaid
+flowchart TD
+  SDD["sdd-engineering"] --> RT["research-tools"]
+  SDD --> AR["architecture-review"]
+  SDD --> PP["engineering-paved-path"]
+  AR --> PP
+```
+
+An arrow means "depends on". Claude Code installs the needed plugins automatically.
 
 ## Install
 
@@ -47,6 +55,9 @@ Then run `/reload-plugins` in an open session, or start a new one.
 |---|---|
 | `.claude-plugin/marketplace.json` | The catalog: one entry per plugin |
 | `plugins/<plugin>/` | One folder per plugin |
+| `shared/agent-guard/` | The guard code that three plugins copy |
+| `tests/` | Tests of the plugin scripts. They are not installed |
+| `evals/` | Checks of how the agents behave. They use a model and are not installed |
 | `scripts/check.mjs` | All checks. CI (GitHub Actions) runs the same script |
 | `docs/` | Guidelines, security, releases, token cost, site spec |
 | `CODEOWNERS` | Who reviews changes |

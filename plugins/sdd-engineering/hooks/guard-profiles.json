@@ -1,0 +1,42 @@
+{
+  "spec-creator": {
+    "writes": "spec",
+    "agents": [
+      "research-tools:researcher"
+    ]
+  },
+  "implementation-planner": {
+    "writes": "plan",
+    "scripts": [
+      "route-files.mjs",
+      "check-plan.mjs"
+    ],
+    "agents": [
+      "research-tools:researcher"
+    ]
+  },
+  "implementer": {
+    "writes": "code",
+    "scripts": [
+      "route-files.mjs"
+    ],
+    "tests": true,
+    "generate": true
+  },
+  "test-writer": {
+    "writes": "test",
+    "scripts": [
+      "route-files.mjs"
+    ],
+    "tests": true
+  },
+  "plan-verifier": {
+    "scripts": [
+      "route-files.mjs"
+    ],
+    "tests": true
+  },
+  "doc-writer": {
+    "writes": "docs"
+  }
+}

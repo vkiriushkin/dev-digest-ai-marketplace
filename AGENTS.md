@@ -6,7 +6,8 @@ Each plugin lives in `plugins/<plugin>/`. A folder without `plugin.json` is a pl
 ## Commands
 
 - `node scripts/check.mjs --base origin/main` — all checks. Run it before every commit.
-- `node --test scripts/check.test.mjs` — tests of the check script.
+- `node --test scripts/check.test.mjs "tests/*.test.mjs"` — tests of the check script and of the plugin scripts.
+- `node scripts/sync-shared.mjs` — copy `shared/agent-guard/` into the plugins after you change it.
 - `claude --plugin-dir plugins/<plugin>` — try a plugin in one session, without installing it.
 
 ## Read when
@@ -15,6 +16,7 @@ Each plugin lives in `plugins/<plugin>/`. A folder without `plugin.json` is a pl
 - You write a skill, agent, hook or MCP config → `docs/PLUGIN-GUIDELINES.md`.
 - You choose a version, make a release or roll back → `docs/RELEASES.md`.
 - You add a hook or a script, or a release is unsafe → `docs/SECURITY.md`.
+- You change the instructions of an agent or a skill → `evals/README.md`. Evals cost money: ask the user before you run them.
 - You change a component name or description → `docs/COST-BASELINE.md`.
 - You work on the catalog site → `docs/SITE-SPEC.md`.
 
@@ -23,6 +25,7 @@ Each plugin lives in `plugins/<plugin>/`. A folder without `plugin.json` is a pl
 - `version` is only in `plugin.json`. Increase it in every PR that changes the plugin.
 - Plugin agents ignore `hooks`, `permissionMode`, `mcpServers` and `initialPrompt`. A guard there does nothing.
 - A plugin cannot use files outside its folder. Use `"${CLAUDE_PLUGIN_ROOT}"/...`.
+- Never name DevDigest or its folders in a plugin. Plugins must work in any project.
 - Plugin names are permanent.
 
 Keep each rule in one place: the pages above. Do not copy them here.

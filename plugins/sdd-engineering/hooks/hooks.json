@@ -1,0 +1,27 @@
+{
+  "description": "Limits what the agents of this plugin may do",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Edit|Write|MultiEdit|NotebookEdit|Agent|Task",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}\"/scripts/agent-guard/guard.mjs"
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "matcher": "^sdd-engineering:(spec-creator|implementer|test-writer|doc-writer)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}\"/scripts/skill-read-check.mjs"
+          }
+        ]
+      }
+    ]
+  }
+}

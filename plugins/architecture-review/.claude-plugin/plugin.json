@@ -1,0 +1,19 @@
+{
+  "name": "architecture-review",
+  "version": "1.0.0",
+  "description": "Reviews a change against architecture rules: where code lives, and which parts may import which",
+  "author": {
+    "name": "vkiriushkin",
+    "url": "https://github.com/vkiriushkin"
+  },
+  "keywords": [
+    "review",
+    "architecture"
+  ],
+  "dependencies": [
+    {
+      "name": "engineering-paved-path",
+      "version": "^1.0.0"
+    }
+  ]
+}
