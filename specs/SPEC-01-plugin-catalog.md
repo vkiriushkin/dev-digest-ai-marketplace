@@ -49,7 +49,7 @@ backend, so search runs in the visitor's browser.
 
 ## User stories
 
-- US-1: As a visitor, I want to describe what I need in a few words, so that I find matching artifacts without reading the repository. → AC-4, AC-5, AC-6, AC-7, AC-8, AC-9
+- US-1: As a visitor, I want to describe what I need in a few words, so that I find matching artifacts without reading the repository. → AC-4, AC-5, AC-6, AC-7, AC-8, AC-9, AC-20
 - US-2: As a visitor, I want to narrow and share a list of results, so that my team sees the same list. → AC-10, AC-11
 - US-3: As a visitor, I want to read an artifact and see what it does on my machine, so that I can decide if I trust it. → AC-12, AC-13, AC-14
 - US-4: As a visitor, I want a ready install command, so that I can start to use a plugin quickly. → AC-15, AC-16, AC-17
@@ -94,7 +94,10 @@ backend, so search runs in the visitor's browser.
   _Verify: unit test: one artifact for each field, found by a word that only this field has; a query with two words finds an artifact that has only one of them._
 
 - AC-5: The catalog SHALL ignore filler words in a query, unless the query has only filler words. Filler words are common English words ("I", "need", "a", "for", "that") and the artifact type names ("skill", "agent", "plugin").
-  _Verify: unit test: "I need a skill for postgres" gives the same result as "postgres"; the query "agent" is searched as it is._
+  _Verify: unit test: "I need a skill for postgres" gives the same result as "postgres"; the query "for that" is searched as it is._
+
+- AC-20: WHEN a query has only filler words and at least one of them is an artifact type name, the catalog SHALL show all artifacts of the named types, in place of a text search. Singular and plural names are equal.
+  _Verify: unit test: "agent", "agents" and "I need an agent" each show all agents and nothing else; "skill agent" shows all skills and all agents._
 
 - AC-6: The catalog SHALL order search results by the rules below, from first to last.
 
@@ -174,7 +177,8 @@ backend, so search runs in the visitor's browser.
 ## Edge cases
 
 - Empty query → all artifacts are shown, plugins first, then by name → AC-10 with no filter selected.
-- Query with only filler words ("agent") → searched as it is → AC-5.
+- Query with only a type name ("agent") → all artifacts of this type, by name → AC-20.
+- Query with only other filler words ("for that") → searched as it is → AC-5.
 - Ukrainian query → no match, and the visitor can request the artifact → AC-18, AC-19.
 - Very long query → the search field accepts no more than 200 characters → "Non-functional requirements", Limits.
 - Two plugins have a skill with the same name → two cards with different plugin names and addresses → AC-8, AC-12.
@@ -205,6 +209,7 @@ backend, so search runs in the visitor's browser.
 ## Inputs and provenance
 
 - Marketplace list, plugin manifests, skills, commands, agents, hooks, MCP settings and READMEs: files of this repository at one commit of `main`. They are reviewed in pull requests.
+- Design: [Plugin catalog](https://claude.ai/artifact/X1U9WXCnZLnZxmtwNC44Yy), accepted by the owner on 2026-12-22. It is private: ask the owner for access. It shows the look, the layout and the texts. Its plugins are examples. When the design and this spec differ, the spec is right.
 - Query, filters and page address: from the visitor, not trusted.
 - Flow:
   1. A commit on `main` starts a build in GitHub Actions.
