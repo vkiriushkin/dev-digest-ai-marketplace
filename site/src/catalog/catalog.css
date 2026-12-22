@@ -138,6 +138,9 @@
   padding: 18px;
   border: 1px solid var(--border);
   border-radius: 8px;
+  /* The browser does not draw a card that is not on the screen. Without this, 500 cards are too slow. */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 270px;
 }
 .card:hover {
   border-color: var(--border-strong);
