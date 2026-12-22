@@ -1,0 +1,7 @@
+[
+  {
+    "name": "schema-changes",
+    "command": "\"${CLAUDE_PLUGIN_ROOT}\"/scripts/watch.sh",
+    "description": "Changes of the database schema"
+  }
+]

@@ -6,3 +6,7 @@ node_modules/
 !.env.example
 .claude/settings.local.json
 evals/results/
+site/dist/
+site/dist-sample/
+site/test-results/
+site/playwright-report/

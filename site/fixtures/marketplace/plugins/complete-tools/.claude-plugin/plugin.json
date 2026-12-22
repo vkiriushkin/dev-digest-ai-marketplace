@@ -1,0 +1,15 @@
+{
+  "name": "complete-tools",
+  "version": "1.2.0",
+  "description": "Designs and checks database tables",
+  "author": { "name": "Sample owner" },
+  "keywords": ["database", "schema"],
+  "userConfig": {
+    "table_prefix": {
+      "type": "string",
+      "title": "Table prefix",
+      "description": "A prefix for the names of new tables",
+      "default": "app_"
+    }
+  }
+}

@@ -1,0 +1,206 @@
+/* The page of an artifact */
+.artifact {
+  /* The fonts join some signs into one, for example "-->" into an arrow. Here, each sign must be visible. */
+  font-variant-ligatures: none;
+}
+.artifact .back,
+.artifact .intro > a {
+  align-self: flex-start;
+}
+.artifact-name {
+  font-size: clamp(24px, 3.4vw, 34px);
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+.artifact-description {
+  font-size: 17px;
+  text-wrap: pretty;
+}
+.artifact-main,
+.artifact-side {
+  display: flex;
+  flex-direction: column;
+}
+.artifact-main {
+  gap: 44px;
+}
+.artifact-side {
+  gap: 28px;
+}
+.artifact section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.plain-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* What it does on your machine */
+.facts {
+  margin: 0;
+  border-bottom: 1px solid var(--border);
+}
+.fact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
+}
+.fact dt {
+  flex: 0 0 130px;
+  font-weight: 600;
+}
+.fact dd {
+  flex: 1 1 260px;
+  min-width: 0;
+  margin: 0;
+}
+.fact ul {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+/* Each space and line of a command is visible. */
+.fact-value {
+  white-space: pre-wrap;
+}
+
+/* Install */
+.artifact .install {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 20px;
+  gap: 18px;
+}
+.install h2 {
+  font-size: 18px;
+}
+.step {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.step-title {
+  font-weight: 500;
+}
+.command {
+  font-size: 13px;
+  background: var(--hover);
+  border-radius: 6px;
+  padding: 10px 12px;
+}
+.components-title {
+  font-size: 16px;
+}
+.components {
+  border-bottom: 1px solid var(--border);
+}
+.components li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-top: 1px solid var(--border);
+}
+.components a {
+  font-size: 13px;
+}
+.components .type-label {
+  flex: none;
+}
+
+/* Full text */
+.markdown {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow-wrap: anywhere;
+}
+.markdown > * {
+  min-width: 0;
+}
+.markdown h3 {
+  font-size: 20px;
+}
+.markdown h4,
+.markdown .footnotes h3 {
+  font-size: 17px;
+}
+.markdown h5,
+.markdown h6 {
+  font-size: 15px;
+}
+.markdown ul,
+.markdown ol {
+  margin: 0;
+  padding-left: 24px;
+}
+.markdown li {
+  margin: 0 0 8px;
+}
+.markdown li > * + * {
+  margin-top: 8px;
+}
+/* The box is in the place of the bullet. */
+.markdown .task-list-item {
+  list-style: none;
+  margin-left: -20px;
+}
+.markdown blockquote {
+  margin: 0;
+  padding-left: 16px;
+  border-left: 3px solid var(--border);
+}
+.markdown blockquote > * + * {
+  margin-top: 14px;
+}
+.markdown hr {
+  width: 100%;
+  margin: 0;
+  border: 0;
+  border-top: 1px solid var(--border);
+}
+/* Wide code and tables scroll inside their box, not the page. */
+.scroll-box {
+  max-width: 100%;
+  margin: 0;
+  overflow-x: auto;
+  overflow-wrap: normal;
+}
+pre.scroll-box {
+  background: var(--hover);
+  border-radius: 6px;
+  padding: 12px 14px;
+  font: 13px/1.6 var(--font-mono);
+  font-variant-ligatures: none; /* "font" sets it back */
+}
+pre.scroll-box code {
+  font: inherit;
+  background: none;
+  padding: 0;
+}
+pre.wrap {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.markdown table {
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.markdown th,
+.markdown td {
+  border: 1px solid var(--border);
+  padding: 6px 10px;
+  text-align: left;
+}
+.markdown th {
+  background: var(--surface);
+}

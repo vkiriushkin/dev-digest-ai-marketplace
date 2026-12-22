@@ -143,9 +143,10 @@ backend, so search runs in the visitor's browser.
   | Skill start | "Only you can start it", "Only Claude can start it" or "You or Claude can start it" |
   | Script files | the path of each script in the plugin |
   | Other parts | each part that has no card of its own (AC-1), for example a background monitor or a program added to the command path |
+  | Other plugins | each plugin that the install also adds, because this plugin depends on it, with a link to its page |
 
   A fact with no data shows "None".
-  _Verify: UI test: a plugin with every fact shows them all; a plugin with one simple skill shows "None" for hooks, MCP servers, scripts and other parts._
+  _Verify: UI test: a plugin with every fact shows them all; a plugin with one simple skill shows "None" for hooks, MCP servers, scripts, other parts and other plugins; a plugin that depends on another one shows a link to it._
 
 ### Install (US-4)
 
