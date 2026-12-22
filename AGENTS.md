@@ -10,6 +10,11 @@ Each plugin lives in `plugins/<plugin>/`. A folder without `plugin.json` is a pl
 - `node scripts/sync-shared.mjs` — copy `shared/agent-guard/` into the plugins after you change it.
 - `claude --plugin-dir plugins/<plugin>` — try a plugin in one session, without installing it.
 
+The catalog site is in `site/`. Run these commands there, after `npm ci --ignore-scripts`:
+
+- `npm run dev` — the site with sample data. `npm run dev:real` — the site with the plugins of this repository.
+- `npm run typecheck && npm test && npm run test:e2e && npm run build` — all checks of the site.
+
 ## Read when
 
 - You add or change a plugin → `CONTRIBUTING.md` (steps, manifest fields, dependency rules).
@@ -18,7 +23,7 @@ Each plugin lives in `plugins/<plugin>/`. A folder without `plugin.json` is a pl
 - You add a hook or a script, or a release is unsafe → `docs/SECURITY.md`.
 - You change the instructions of an agent or a skill → `evals/README.md`. Evals cost money: ask the user before you run them.
 - You change a component name or description → `docs/COST-BASELINE.md`.
-- You work on the catalog site → `docs/SITE-SPEC.md`.
+- You work on the catalog site → `site/README.md`. What the site must do → `docs/SITE-SPEC.md`.
 
 ## Easy to get wrong
 

@@ -44,7 +44,7 @@ Do not put a secret or the details of an attack in a public issue. Write to the 
 `CODEOWNERS` only asks for a review. To require it, create a ruleset for `main` in **Settings → Rules → Rulesets**:
 
 - Require a pull request, with a review from Code Owners.
-- Require the status check `validate`.
+- Require the status checks `validate`, `build-site` and `test-site`. The last two check the catalog site.
 - Block force pushes and deletion.
 
 Two limits:

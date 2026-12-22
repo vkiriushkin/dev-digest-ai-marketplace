@@ -1,6 +1,7 @@
 # Contributing
 
 This page takes you from an idea to a pull request (PR). You need Node.js 22 or later, `git` and the `claude` command.
+For the catalog site in `site/`, you need Node.js 24.15 or later.
 
 ## Where files go
 
@@ -38,9 +39,11 @@ and it must not be in the catalog.
    }
    ```
 
+   Two more fields are optional: `category` and `tags` (see "Your plugin on the catalog site").
+
 7. Add the plugin to the "Plugins" table in the root [README.md](README.md).
 8. Add its token cost to [docs/COST-BASELINE.md](docs/COST-BASELINE.md).
-9. Run the checks, try the plugin, and open a PR.
+9. Run the checks, try the plugin, look at its page on the catalog site, and open a PR.
 
 ## Change a plugin
 
@@ -83,6 +86,46 @@ and it must not be in the catalog.
   `node scripts/sync-shared.mjs`, and increase the version of each plugin that has a copy.
 - Do not make a circle: if A depends on B, B must not depend on A.
 
+## Your plugin on the catalog site
+
+The [catalog site](docs/SITE-SPEC.md) reads the plugins from this repository. You do not write anything twice.
+To see your plugin there, run these commands in `site/`:
+
+```bash
+npm ci --ignore-scripts
+```
+
+```bash
+npm run dev:real
+```
+
+The page of a plugin shows its README and what the plugin does on the user's machine: its hooks, MCP servers, scripts,
+agent tools and dependencies. Check that this list has no surprise for the user.
+
+Visitors find a plugin by the words in its names, descriptions, texts and `keywords`. Two optional fields in the catalog
+entry (`.claude-plugin/marketplace.json`) help too:
+
+```json
+{
+  "name": "my-plugin",
+  "source": "./plugins/my-plugin",
+  "description": "What the plugin does, in one sentence",
+  "category": "database",
+  "tags": ["postgres", "schema"]
+}
+```
+
+- `category` is one text. It becomes a value of the filter "Category", for the plugin and all its components.
+  No plugin has a category now, so the site hides this filter. It appears with the first category.
+- `tags` is a list of words. The site uses them in the same way as `keywords`.
+
+The site build is stricter than `claude plugin validate`. It stops at these mistakes, and then `build-site` is red:
+
+- **A text with a colon and a space, without quotes**, in the header (frontmatter) of a skill, a command or an agent.
+  Write `description: "Use it for texts: letters and docs"`, with the quotes.
+- **A symbolic link** in a plugin folder. The link can point to a file outside the plugin, and this file could become
+  public. Use a real file.
+
 ## Checks
 
 Run these commands before you open a PR. CI (GitHub Actions) runs the same scripts.
@@ -98,6 +141,9 @@ node --test "tests/*.test.mjs"
 ```bash
 node scripts/check.mjs --base origin/main
 ```
+
+CI also builds and tests the catalog site: the checks `build-site` and `test-site`. If you change files in `site/`,
+run the checks from [site/README.md](site/README.md) too.
 
 To try a plugin in one session without installing it (add one `--plugin-dir` for each plugin that it needs):
 
