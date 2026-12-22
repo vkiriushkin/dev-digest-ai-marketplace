@@ -80,6 +80,11 @@ const GIT_SUBCOMMANDS = {
   },
 };
 
+// The usual full paths of git. On macOS, `/usr/bin/git` is a launcher that can
+// fail in a sandbox, so an agent may name another one. The options are checked
+// in the same way. Only fixed system folders: never a git inside the project.
+const GIT_PATHS = new Set(['/usr/bin/git', '/usr/local/bin/git', '/opt/homebrew/bin/git', '/Library/Developer/CommandLineTools/usr/bin/git']);
+
 const GH_COMMON = { '-R': 'value', '--repo': 'value', '--json': 'value' };
 const GH_LIST = { ...GH_COMMON, '-L': 'value', '--limit': 'value', '-s': 'value', '--state': 'value', '-A': 'value', '--author': 'value', '-l': 'value', '--label': 'value', '-S': 'value', '--search': 'value' };
 const GH_SUBCOMMANDS = {
@@ -116,6 +121,7 @@ export function checkCommand(command, { root, cwd, extra, trusted = () => false,
   for (const words of parsed) {
     // Values glued to a short flag (-L1,2:file) are checked again in checkFlags.
     const checkWord = (w) => (trusted(w) ? null : wordReason(w, dir, realRoot) ?? blocked(w, dir, realRoot));
+    if (GIT_PATHS.has(words[0])) words[0] = 'git';
     for (const w of words) {
       const reason = checkWord(w);
       if (reason) return reason;

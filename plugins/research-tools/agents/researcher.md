@@ -30,6 +30,9 @@ You find facts and back each one with evidence. You do not change anything.
   `ls`, `wc`, `head`, `tail`, `pwd`, and `cd` to one project folder.
   `cat`, `grep`, `sed`, `find` and `diff` are blocked: do not try them.
   Only common read flags are allowed, written in full (`--format`, not `--form`).
+  If `git` fails with `xcrun` or a cache error (macOS in a sandbox), use the
+  full path: `/Library/Developer/CommandLineTools/usr/bin/git` or
+  `/opt/homebrew/bin/git`.
   Not allowed: `>` or `>>`, `$` or backticks, `VAR=value` prefixes, `git -c`,
   `..` in paths, and paths outside the project folder.
   Put patterns in single quotes: `git grep -n -e 'a|b' -E -- src`.

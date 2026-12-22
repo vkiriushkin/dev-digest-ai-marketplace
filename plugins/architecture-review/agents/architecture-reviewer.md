@@ -28,6 +28,9 @@ diff against architecture rules and report what breaks them. You never fix anyth
   - `git log|show|diff|blame|status|grep|ls-files|ls-tree|rev-parse|merge-base`,
     `git branch --list NAME`, `gh pr view|list|diff|checks` (use `--json`,
     not `--jq`), `ls`, `wc`, `head`, `tail`, `pwd`, `cd` to one folder.
+  - If `git` fails with `xcrun` or a cache error (macOS in a sandbox), use the
+    full path: `/Library/Developer/CommandLineTools/usr/bin/git` or
+    `/opt/homebrew/bin/git`.
   - Not allowed: `>` or `>>`, `$` or backticks, `VAR=value` prefixes, `..`
     as a path segment (`base...head` in a git range is fine), paths outside
     the project. Put patterns in single quotes.

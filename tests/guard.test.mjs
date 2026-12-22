@@ -106,6 +106,15 @@ test('Bash: every agent is limited to reading', async () => {
   await run();
 });
 
+test('git by its full path has the same rules', async () => {
+  const git = '/opt/homebrew/bin/git';
+  for (const agent of ALL) {
+    allowed(agent, 'Bash', bash(`${git} diff --name-only main...HEAD | head -5`));
+    for (const c of [`${git} commit -m x`, `${git} log --show-signature`, `${git} show HEAD:.env`, '/tmp/git status', `${root}/git status`, `ls ${git}`]) blocked(agent, 'Bash', bash(c));
+  }
+  await run();
+});
+
 test('protected paths of the project are blocked for Bash and for writes', async () => {
   for (const c of ['ls vendor/clones', 'cd vendor/clones', 'git show HEAD:vendor/clones/r/x.ts', 'head vendor/clones/r/x.ts']) blocked('research-tools:researcher', 'Bash', bash(c), /protects/);
   blocked(`${S}implementer`, 'Write', file('vendor/clones/r/x.ts'), /protects/);
