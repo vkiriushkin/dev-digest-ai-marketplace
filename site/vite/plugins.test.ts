@@ -152,6 +152,12 @@ test('AC-3: in development, a broken manifest shows its error, and a correct one
 
   const message = open();
   await message('connected');
+  // The watcher starts in the background. On Linux, it misses a change that comes before it knows the file.
+  const watched = () => server.watcher.getWatched()[join(marketplace, 'plugins/simple-skill/.claude-plugin')] ?? [];
+  for (const end = Date.now() + 10_000; !watched().includes('plugin.json'); ) {
+    assert.ok(Date.now() < end, 'the server watches the manifest');
+    await new Promise((done) => setTimeout(done, 20));
+  }
   const text = readFileSync(join(marketplace, MANIFEST), 'utf8');
   writeFileSync(join(marketplace, MANIFEST), '{ broken');
   assert.match((await message('error')).err?.message ?? '', /simple-skill\/\.claude-plugin\/plugin\.json/);
