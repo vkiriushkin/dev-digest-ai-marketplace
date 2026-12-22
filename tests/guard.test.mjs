@@ -110,7 +110,7 @@ test('git by its full path has the same rules', async () => {
   const git = '/opt/homebrew/bin/git';
   for (const agent of ALL) {
     allowed(agent, 'Bash', bash(`${git} diff --name-only main...HEAD | head -5`));
-    for (const c of [`${git} commit -m x`, `${git} log --show-signature`, `${git} show HEAD:.env`, '/tmp/git status', `${root}/git status`, `ls ${git}`]) blocked(agent, 'Bash', bash(c));
+    for (const c of [`${git} commit -m x`, `${git} log --show-signature`, `${git} show HEAD:.env`, '/tmp/git status', `${root}/git status`, 'ls /usr/bin/git']) blocked(agent, 'Bash', bash(c));
   }
   await run();
 });
