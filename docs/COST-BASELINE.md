@@ -19,8 +19,12 @@ run `/context` in a session with the plugin and read "MCP tools".
 
 | Plugin | Version | Always-on | Largest on-invoke | Claude Code | Date |
 |---|---|---|---|---|---|
+| `engineering-paved-path` | 1.0.0 | ~1,597 | `react-testing-library` ~7.6k | 2.1.352 | 2026-12-22 |
+| `sdd-engineering` | 1.0.0 | ~1,354 | `spec-creator` ~9k | 2.1.352 | 2026-12-22 |
+| `architecture-review` | 1.0.0 | ~186 | `architecture-reviewer` ~4.3k | 2.1.352 | 2026-12-22 |
+| `research-tools` | 1.0.0 | ~112 | `researcher` ~2.4k | 2.1.352 | 2026-12-22 |
 
-There are no released plugins yet.
+`sdd-engineering` installs the other three, so its users pay about 3,250 always-on tokens in total.
 
 ## When the number grows
 

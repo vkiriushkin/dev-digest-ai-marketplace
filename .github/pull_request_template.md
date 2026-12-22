@@ -6,7 +6,8 @@
 
 - [ ] The PR changes one plugin only.
 - [ ] `version` in `plugin.json` is higher, and the number follows `docs/RELEASES.md`.
-- [ ] `node --test scripts/check.test.mjs` and `node scripts/check.mjs --base origin/main` pass.
+- [ ] `CHANGELOG.md` has a section for this version.
+- [ ] `node --test scripts/check.test.mjs "tests/*.test.mjs"` and `node scripts/check.mjs --base origin/main` pass.
 - [ ] I tried the plugin in Claude Code.
 - [ ] The plugin's `README.md` and the root `README.md` are up to date.
 - [ ] `docs/COST-BASELINE.md` is up to date.

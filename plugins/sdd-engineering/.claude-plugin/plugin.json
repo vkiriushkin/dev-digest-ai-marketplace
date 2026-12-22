@@ -1,0 +1,29 @@
+{
+  "name": "sdd-engineering",
+  "version": "1.0.0",
+  "description": "Spec-Driven Development: takes a feature from a spec to a plan, code, tests and a check against the spec",
+  "author": {
+    "name": "vkiriushkin",
+    "url": "https://github.com/vkiriushkin"
+  },
+  "keywords": [
+    "sdd",
+    "spec",
+    "plan",
+    "workflow"
+  ],
+  "dependencies": [
+    {
+      "name": "research-tools",
+      "version": "^1.0.0"
+    },
+    {
+      "name": "architecture-review",
+      "version": "^1.0.0"
+    },
+    {
+      "name": "engineering-paved-path",
+      "version": "^1.0.0"
+    }
+  ]
+}

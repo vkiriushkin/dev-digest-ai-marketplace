@@ -25,6 +25,10 @@ const FORBIDDEN_CONTENT = [
   ['an absolute home path', /(?:\/(?:Users|home)\/|\b[A-Z]:\\Users\\)[A-Za-z0-9]/],
 ];
 
+// Plugins must work in any project. Only the name of this marketplace may appear.
+const PROJECT_TRACE = /dev-?digest(?!-ai-marketplace)|\breviewer-core\b|\brepo-intel\b/i;
+const SHARED_GUARD = 'shared/agent-guard';
+
 const readJson = (path) => JSON.parse(readFileSync(path, 'utf8'));
 
 function pluginDirs(root) {
@@ -38,7 +42,7 @@ function pluginDirs(root) {
 
 export const isEnvFile = (name) => /^\.env($|\.)/.test(name) && name !== '.env.example';
 
-/** Secrets and absolute home paths in one plugin folder (docs/SECURITY.md). */
+/** Secrets, absolute home paths and names of one project in a plugin folder. */
 function checkContent(dir, path) {
   const errors = [];
   for (const entry of readdirSync(path, { recursive: true, withFileTypes: true })) {
@@ -54,9 +58,23 @@ function checkContent(dir, path) {
       for (const [what, pattern] of FORBIDDEN_CONTENT) {
         if (pattern.test(line)) errors.push(`${file}:${i + 1}: contains ${what} (see docs/SECURITY.md)`);
       }
+      if (PROJECT_TRACE.test(line)) errors.push(`${file}:${i + 1}: names one project (see docs/PLUGIN-GUIDELINES.md)`);
     });
   }
   return errors;
+}
+
+/** A plugin's copy of the shared guard must be equal to the source. */
+function checkGuardCopy(root, dir) {
+  const source = join(root, SHARED_GUARD);
+  const copy = join(root, 'plugins', dir, 'scripts', 'agent-guard');
+  if (!existsSync(copy)) return [];
+  const names = (path) => (existsSync(path) ? readdirSync(path, { withFileTypes: true }).filter((e) => e.isFile()).map((e) => e.name) : []);
+  const files = [...new Set([...names(source), ...names(copy)])];
+  const read = (path) => (existsSync(path) ? readFileSync(path, 'utf8') : undefined);
+  return files
+    .filter((f) => read(join(source, f)) !== read(join(copy, f)))
+    .map((f) => `${dir}: scripts/agent-guard/${f} differs from ${SHARED_GUARD}/ (run: node scripts/sync-shared.mjs)`);
 }
 
 /** Rules for the catalog and plugin files. Returns a list of error messages. */
@@ -93,6 +111,12 @@ export function checkFiles(root) {
     const { name, version, dependencies = [] } = readJson(join(path, MANIFEST));
     if (name !== dir) errors.push(`${dir}: plugin.json has the name "${name}", expected "${dir}"`);
     if (!parseVersion(version)) errors.push(`${dir}: "version" must look like 1.2.3, got "${version}"`);
+    const changelog = join(path, 'CHANGELOG.md');
+    if (!existsSync(changelog)) errors.push(`${dir}: CHANGELOG.md is missing`);
+    else if (!readFileSync(changelog, 'utf8').split('\n').some((l) => l.startsWith(`## ${version} `) || l === `## ${version}`)) {
+      errors.push(`${dir}: CHANGELOG.md has no section "## ${version}"`);
+    }
+    errors.push(...checkGuardCopy(root, dir));
     for (const dep of dependencies) {
       const depName = typeof dep === 'string' ? dep : dep.name;
       if (dep.marketplace || !plugins.some((p) => p.name === depName)) {

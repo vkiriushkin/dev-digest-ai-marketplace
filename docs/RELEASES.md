@@ -16,6 +16,19 @@ If you do not, users stay on the old copy. CI checks this.
 A change in the instructions of a skill can change its behaviour. If the result for the user is different in kind,
 use MINOR or MAJOR, not PATCH.
 
+## Changelog
+
+Each plugin has a `CHANGELOG.md` for people. The newest version is first. CI checks that the version in `plugin.json`
+has a section:
+
+```markdown
+## 1.1.0 (2027-01-15)
+
+- Added: …
+- Changed: …
+- Fixed: …
+```
+
 ## Release a version
 
 1. Merge the PR.
@@ -34,6 +47,9 @@ use MINOR or MAJOR, not PATCH.
 
 The tag looks like `research-tools--v1.2.0`. Plugins that depend on this plugin find its versions by these tags.
 Do not move or reuse a tag.
+
+Release a plugin after the plugins that it needs. For the first release: `engineering-paved-path`, `research-tools`,
+`architecture-review`, `sdd-engineering`.
 
 ## How users get an update
 

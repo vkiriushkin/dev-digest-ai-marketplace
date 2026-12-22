@@ -13,6 +13,8 @@ This page takes you from an idea to a pull request (PR). You need Node.js 22 or 
 | An MCP server (gives Claude more tools) | `plugins/<plugin>/.mcp.json` |
 | Helper scripts | `plugins/<plugin>/scripts/` |
 | The plugin's documentation | `plugins/<plugin>/README.md` |
+| The plugin's versions | `plugins/<plugin>/CHANGELOG.md` |
+| Tests of its scripts | `tests/<name>.test.mjs` (not installed with the plugin) |
 | The catalog entry | `.claude-plugin/marketplace.json` |
 
 A plugin folder without `plugin.json` is a planned plugin. Its `README.md` must have the line `Status: planned`,
@@ -24,7 +26,7 @@ and it must not be in the catalog.
 2. Create the plugin folder, or take a planned one.
 3. Add `.claude-plugin/plugin.json` (see "Manifest fields").
 4. Add the components. Read [docs/PLUGIN-GUIDELINES.md](docs/PLUGIN-GUIDELINES.md) first.
-5. Write `README.md`: what the plugin does, how to install it, how to use it, what it needs. Remove `Status: planned` if it is there.
+5. Write `CHANGELOG.md` with a section for the version ([docs/RELEASES.md](docs/RELEASES.md)), and `README.md`: what the plugin does, how to install it, how to use it, what it needs. Remove `Status: planned` if it is there.
 6. Add an entry to `plugins` in `.claude-plugin/marketplace.json`:
 
    ```json
@@ -43,8 +45,9 @@ and it must not be in the catalog.
 
 1. Make the change.
 2. Increase `version` in `plugin.json`. [docs/RELEASES.md](docs/RELEASES.md) says which number to increase.
-3. If you changed a name or a description of a component, update [docs/COST-BASELINE.md](docs/COST-BASELINE.md).
-4. Run the checks, try the plugin, and open a PR.
+3. Add a section for the new version to `CHANGELOG.md`.
+4. If you changed a name or a description of a component, update [docs/COST-BASELINE.md](docs/COST-BASELINE.md).
+5. Run the checks, try the plugin, and open a PR.
 
 ## Manifest fields
 
@@ -74,21 +77,28 @@ and it must not be in the catalog.
 - Set a version range that you tested: `{ "name": "research-tools", "version": "^1.0.0" }`.
   Claude Code finds the version by release tag, so the other plugin must have a tag ([docs/RELEASES.md](docs/RELEASES.md)).
 - Do not read files of another plugin. Call its skill or agent by the full name, for example `research-tools:researcher`.
+  An agent can load a skill of another plugin with the `Skill` tool, or with `skills:` in its file.
+- To share code, keep one source in `shared/` and copy it. For the guard: change `shared/agent-guard/`, run
+  `node scripts/sync-shared.mjs`, and increase the version of each plugin that has a copy.
 - Do not make a circle: if A depends on B, B must not depend on A.
 
 ## Checks
 
-Run both commands before you open a PR. CI (GitHub Actions) runs the same scripts.
+Run these commands before you open a PR. CI (GitHub Actions) runs the same scripts.
 
 ```bash
 node --test scripts/check.test.mjs
 ```
 
 ```bash
+node --test "tests/*.test.mjs"
+```
+
+```bash
 node scripts/check.mjs --base origin/main
 ```
 
-To try a plugin in one session without installing it:
+To try a plugin in one session without installing it (add one `--plugin-dir` for each plugin that it needs):
 
 ```bash
 claude --plugin-dir plugins/<plugin>

@@ -25,6 +25,7 @@ jobs:
           node-version: 22
       - run: npm install -g "@anthropic-ai/claude-code@$CLAUDE_CODE_VERSION"
       - run: node --test scripts/check.test.mjs
+      - run: node --test "tests/*.test.mjs"
       - if: github.event_name == 'pull_request'
         run: node scripts/check.mjs --base "origin/$GITHUB_BASE_REF"
       - if: github.event_name == 'push'

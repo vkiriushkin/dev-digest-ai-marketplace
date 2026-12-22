@@ -7,7 +7,8 @@ How to write a plugin that works on another person's machine. For the steps and 
 
 - One plugin solves one job. A user installs the whole plugin, not a part of it.
 - Split a plugin when users need only half of it.
-- A plugin must work in a project that is not DevDigest. If it needs something from the project, write it in the plugin's README.
+- A plugin must work in any project. Do not name one project, its folders or its packages.
+  `scripts/check.mjs` finds the names of DevDigest and its packages. If a plugin needs something from the project, write it in the plugin's README.
 
 ## Names
 
@@ -34,7 +35,8 @@ How to write a plugin that works on another person's machine. For the steps and 
 
 - Claude Code ignores `hooks`, `permissionMode`, `mcpServers` and `initialPrompt` in a plugin agent.
   `claude plugin validate` does not warn about it. `scripts/check.mjs` reports it as an error.
-- So a guard in the agent file does nothing. Put it in `hooks/hooks.json`.
+- So a guard in the agent file does nothing. Put it in `hooks/hooks.json`. This hook runs for every session, so it must
+  look at `agent_type` and do nothing for other agents. Use `shared/agent-guard/` and a `hooks/guard-profiles.json`.
 - Limit an agent with `tools` in its file. For example, a read-only agent gets no `Edit` and no `Write`.
   An agent with `Bash` is not read-only.
 

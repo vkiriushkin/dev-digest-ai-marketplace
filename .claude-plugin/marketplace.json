@@ -5,5 +5,26 @@
     "name": "vkiriushkin",
     "url": "https://github.com/vkiriushkin"
   },
-  "plugins": []
+  "plugins": [
+    {
+      "name": "engineering-paved-path",
+      "source": "./plugins/engineering-paved-path",
+      "description": "Best practices for a TypeScript stack: architecture, React, Fastify, Drizzle, Postgres, Zod, tests and security"
+    },
+    {
+      "name": "research-tools",
+      "source": "./plugins/research-tools",
+      "description": "A read-only agent that finds facts in a repository or in external docs and proves each one"
+    },
+    {
+      "name": "architecture-review",
+      "source": "./plugins/architecture-review",
+      "description": "Reviews a change against architecture rules: where code lives, and which parts may import which"
+    },
+    {
+      "name": "sdd-engineering",
+      "source": "./plugins/sdd-engineering",
+      "description": "Spec-Driven Development: takes a feature from a spec to a plan, code, tests and a check against the spec"
+    }
+  ]
 }
