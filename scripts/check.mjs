@@ -29,7 +29,9 @@ const FORBIDDEN_CONTENT = [
 ];
 
 // Plugins must work in any project. Only the name of this marketplace may appear.
+// The notices are different: they must name the repository that a file comes from.
 const PROJECT_TRACE = /dev-?digest(?!-ai-marketplace)|\breviewer-core\b|\brepo-intel\b/i;
+const NOTICES = 'THIRD-PARTY-NOTICES.md';
 const SHARED_GUARD = 'shared/agent-guard';
 
 const readJson = (path) => JSON.parse(readFileSync(path, 'utf8'));
@@ -75,7 +77,7 @@ function checkContent(dir, path) {
       for (const [what, pattern] of FORBIDDEN_CONTENT) {
         if (pattern.test(line)) errors.push(`${file}:${i + 1}: contains ${what} (see docs/SECURITY.md)`);
       }
-      if (PROJECT_TRACE.test(line)) errors.push(`${file}:${i + 1}: names one project (see docs/PLUGIN-GUIDELINES.md)`);
+      if (entry.name !== NOTICES && PROJECT_TRACE.test(line)) errors.push(`${file}:${i + 1}: names one project (see docs/PLUGIN-GUIDELINES.md)`);
     });
   }
   return errors;

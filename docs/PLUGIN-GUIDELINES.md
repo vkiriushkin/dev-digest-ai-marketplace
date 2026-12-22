@@ -8,6 +8,7 @@ How to write a plugin that works on another person's machine. For the steps and 
 - One plugin solves one job. A user installs the whole plugin, not a part of it.
 - Split a plugin when users need only half of it.
 - A plugin must work in any project. Do not name one project, its folders or its packages.
+  Only `THIRD-PARTY-NOTICES.md` may name a project: the source of a copied file.
   `scripts/check.mjs` finds the names of DevDigest and its packages. If a plugin needs something from the project, write it in the plugin's README.
 
 ## Names
