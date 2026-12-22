@@ -77,7 +77,7 @@ Differences between the design prototype and the spec. The spec is right:
 
 - `scripts/` — reads the marketplace and creates the data.
 - `site/` — the site, its local server and its browser tests.
-- `.github/` — build, test and publish.
+- `.github/` — build, test and publish, separate from the checks of the marketplace.
 - Root and `docs/` pages — text changes.
 
 ## Why React with a build step
@@ -146,6 +146,35 @@ How a direct link opens on GitHub Pages, which has no server rewrites:
 
 The step copies the built `artifact.html` and changes only `<title>` and the description. It does not run React on a
 server.
+
+### How the index is made and updated
+
+Nobody edits or starts the index by hand. The site also does not read GitHub when a visitor opens it: the index is made
+once, during the build, and published together with the site.
+
+1. A PR adds or changes a plugin. The job `build-site` makes the full index from the files of the PR. If a file cannot
+   be read, the check is red. Nothing is published.
+2. The PR is merged to `main`. The same workflow starts again on a GitHub Actions machine, makes a new index from all
+   plugins, and publishes the site to GitHub Pages.
+3. The visitor's browser loads the ready files and searches in them.
+
+The index is always made from zero, not updated in parts, so it cannot keep an old or removed artifact. It is not
+committed to git.
+
+| In the repository | In the index |
+|---|---|
+| A plugin in `.claude-plugin/marketplace.json`, with its skills, commands, agents, hooks and MCP servers | yes, each with its own card (AC-1) |
+| Other parts of this plugin, for example a theme or a monitor | no card, but listed on the plugin page (AC-14) |
+| A planned plugin (no `plugin.json`, not in the catalog) | no |
+| Files outside `plugins/`: `docs/`, `scripts/`, `specs/`, the sample in `site/fixtures/` | no |
+
+### Interface texts
+
+- All texts of the interface are in one file: `site/src/shared/strings.ts`. Components have no text of their own. This
+  includes labels for screen readers, page titles and texts with a value, for example "12 results".
+- The data has codes, not texts: `"start": "user"`, not "Only you can start it".
+- Texts of artifacts (names, descriptions, full texts) come from the plugins, so they are not in this file.
+- The interface stays English only, as the spec says. A second language would need a change of the spec.
 
 ### Data
 
@@ -272,7 +301,8 @@ None. `route-files.mjs` and its skills belong to the DevDigest repository. This 
   - **Hooks**: event, matcher, kind, and the command, address or text. Read hooks of the plugin and of each skill and
     command. A hook in an agent file is not shown, because Claude Code ignores it.
   - **MCP servers**: name, and the command with its arguments, or the address.
-  - **Agent tools**: the `tools` list, "All tools", or "All tools except …".
+  - The data keeps codes and values. The texts for them are in `strings.ts`.
+  - **Agent tools**: the `tools` list, a code for "All tools", or the list for "All tools except …".
   - **Agent model**: only agents with `model`.
   - **Skill start**: from `disable-model-invocation` and `user-invocable`. Do the same for commands: they use the same
     fields.
@@ -303,6 +333,7 @@ None. `route-files.mjs` and its skills belong to the DevDigest repository. This 
     - development: serve `artifact.html` for `plugins/…/`, and `404.html` with the status 404 for unknown addresses.
     - build: for each artifact, write a copy of `artifact.html` as `<path>/index.html` with its own title and
       description. Escape both. Then remove `artifact.html`. If there is no `artifact.html` (before package D), do nothing.
+  - The titles of `index.html` and `404.html` come from `strings.ts`. The HTML files have only a placeholder.
   - Plugin `contentSecurityPolicy`, build only: add a `<meta>` tag with `default-src 'none'; script-src 'self';
     style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'`.
     This is a second lock: also after a mistake in the code, the page cannot run foreign code or call another host.
@@ -315,8 +346,13 @@ None. `route-files.mjs` and its skills belong to the DevDigest repository. This 
 
 ### 6. Shared look and the "not found" page
 - AC: AC-18 (row 3, and the message of row 4)
-- Files: `site/404.html` (new), `site/src/not-found/main.tsx` (new), `site/src/shared/styles.css` (new), `site/src/shared/Shell.tsx` (new), `site/src/shared/load.tsx` (new), `site/public/` (new folder)
+- Files: `site/404.html` (new), `site/src/not-found/main.tsx` (new), `site/src/shared/styles.css` (new), `site/src/shared/Shell.tsx` (new), `site/src/shared/load.tsx` (new), `site/src/shared/strings.ts` (new), `site/src/shared/strings.test.ts` (new), `site/public/` (new folder)
 - Do:
+  - `strings.ts`: all interface texts of the site, also for packages C and D. Take them from the spec and the design.
+    The file is complete here, because C and D are made at the same time and must not change one file.
+    A text with a value is a function, for example `results(count)`.
+  - `strings.test.ts`: read all `.tsx` files in `site/src/` and fail on a text between tags, or in `aria-label`,
+    `placeholder`, `title` or `alt`, that is written in the component.
   - `styles.css`: colours, sizes and common classes from the design. Use `prefers-color-scheme` for the dark theme.
     Import both fonts from the packages. Put their licence files and a small icon in `site/public/`.
   - `Shell.tsx`: header, "View on GitHub", page width, and the coloured type label.
@@ -324,7 +360,7 @@ None. `route-files.mjs` and its skills belong to the DevDigest repository. This 
     because GitHub Pages lets browsers keep a file for 10 minutes and AC-2 allows only 10 minutes in total. A wrong
     `schema` number is also a failure. The failure view has "The catalog could not be loaded." and "Try again".
   - `404.html`: "This artifact does not exist or was removed." with "Open the full catalog".
-- Test: `cd site && npm run typecheck && npm run test:e2e -- not-found` — see step 7.
+- Test: `cd site && npm run typecheck && npm test` — no component has its own text. For the page, see step 7.
 
 ### 7. Browser tests setup
 - AC: AC-18 (row 3)
@@ -462,7 +498,7 @@ None. `route-files.mjs` and its skills belong to the DevDigest repository. This 
   - Create the workflow:
 
     ```yaml
-    name: pages
+    name: site
     on:
       pull_request:
       push:
@@ -471,15 +507,15 @@ None. `route-files.mjs` and its skills belong to the DevDigest repository. This 
     permissions:
       contents: read
     concurrency:
-      group: pages-${{ github.ref }}
+      group: site-${{ github.ref }}
       cancel-in-progress: true
+    defaults:
+      run:
+        working-directory: site
     jobs:
       build-site:
         runs-on: ubuntu-latest
-        timeout-minutes: 8
-        defaults:
-          run:
-            working-directory: site
+        timeout-minutes: 5
         steps:
           - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
             with:
@@ -491,16 +527,29 @@ None. `route-files.mjs` and its skills belong to the DevDigest repository. This 
               cache-dependency-path: site/package-lock.json
           - run: npm ci --ignore-scripts
           - run: npm run typecheck
-          - run: npm test
-          - run: npx playwright install --with-deps --only-shell chromium
-          - run: npm run test:e2e
           - run: npm run build
           - if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && !github.event.repository.private
             uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
             with:
               path: site/dist
-      publish:
-        needs: build-site
+      test-site:
+        runs-on: ubuntu-latest
+        timeout-minutes: 8
+        steps:
+          - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+            with:
+              persist-credentials: false
+          - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+            with:
+              node-version: 24
+              cache: npm
+              cache-dependency-path: site/package-lock.json
+          - run: npm ci --ignore-scripts
+          - run: npm test
+          - run: npx playwright install --with-deps --only-shell chromium
+          - run: npm run test:e2e
+      publish-site:
+        needs: [build-site, test-site]
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && !github.event.repository.private
         runs-on: ubuntu-latest
         timeout-minutes: 10
@@ -515,16 +564,28 @@ None. `route-files.mjs` and its skills belong to the DevDigest repository. This 
             uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
     ```
 
+  - **The build is its own check.** GitHub shows these lines on a PR, each with its own green or red mark:
+
+    | Check | What it tells |
+    |---|---|
+    | `validate / validate` | The marketplace and its plugins follow the rules. It exists today and does not change |
+    | `site / build-site` | The index and the site can be built from this commit |
+    | `site / test-site` | Search and pages work |
+    | `site / publish-site` | The site is published. Skipped on a PR |
+
+  - `validate.yml` gets no site steps, and `pages.yml` does not start `check.mjs`. One rule is in both: `buildIndex` uses
+    the file rules of `check.mjs` (step 3), so a plugin that breaks them makes both checks red.
   - `checkout` and `setup-node` use the same commits as `validate.yml`.
-  - **While the repository is private**, `publish` is skipped and the run is green. Build and tests still run. After the
+  - **While the repository is private**, `publish-site` is skipped and the run is green. Build and tests still run. After the
     repository is public, the same file publishes without a change.
   - A pull request never publishes. Do not use `pull_request_target`: it gives more rights to code from a fork.
   - There is no `paths` filter, because a required check that does not start blocks the PR.
   - A newer merge stops the older run, so an old version cannot replace a newer one.
   - `dependabot.yml`: npm in `/site` and GitHub Actions, once a month, one group for each.
-- Test: `cd site && npm test` — the test reads `pages.yml`: `publish` needs `build-site` (AC-3); only `publish` has
+- Test: `cd site && npm test` — the test reads `pages.yml`: `publish-site` needs `build-site` and `test-site` (AC-3); only `publish-site` has
   `pages: write` and `id-token: write`; the private check is there; every action has a 40-character commit SHA; only
-  `site/dist` is uploaded. Then look at the PR: `build-site` is green and `publish` is skipped.
+  `site/dist` is uploaded. `validate.yml` has no site steps. Then look at the PR: `build-site` and
+  `test-site` are separate green checks, and `publish-site` is skipped.
 
 ### 18. Whole path, accessibility and small screens
 - AC: AC-12, and "Non-functional requirements" (accessibility, screens)
@@ -555,7 +616,7 @@ None. `route-files.mjs` and its skills belong to the DevDigest repository. This 
 - Do:
   - `docs/SITE-SPEC.md`: remove "not built yet" and the text about PR 1. Add `scripts/read-plugin.mjs`, the
     links to this plan and to `site/README.md`.
-  - `docs/SECURITY.md`, "Repository settings": add the required check `build-site`.
+  - `docs/SECURITY.md`, "Repository settings": add the required checks `build-site` and `test-site`.
   - `AGENTS.md`: add the site commands. In "Read when", send work on the site to `site/README.md`.
   - `CONTRIBUTING.md`: Node.js 24 for work on the site; the optional `category` and `tags` in the catalog entry; "see
     your plugin in the catalog: `npm run dev:real`"; the page of a plugin shows its hooks, scripts and dependencies.
@@ -576,7 +637,7 @@ in two packages, and each package has its own worktree, branch and PR.
 | Package | Depends-on | Steps | Files | Test command |
 |---|---|---|---|---|
 | 0 | — | 1–4 | `site/package.json`, `site/package-lock.json`, `site/tsconfig.json`, `site/src/shared/types.ts`, `.gitignore`, `site/fixtures/marketplace/`, `scripts/build-index.mjs`, `scripts/read-plugin.mjs`, `scripts/build-index.test.mjs` | `cd site && npm run typecheck && npm test` |
-| A | 0 | 5–7 | `site/vite.config.ts`, `site/vite/plugins.ts`, `site/vite/plugins.test.ts`, `site/scripts/serve.mjs`, `site/README.md`, `site/404.html`, `site/src/not-found/main.tsx`, `site/src/shared/styles.css`, `site/src/shared/Shell.tsx`, `site/src/shared/load.tsx`, `site/public/`, `site/playwright.config.ts`, `site/e2e/not-found.spec.ts` | `cd site && npm run typecheck && npm test && npm run test:e2e` |
+| A | 0 | 5–7 | `site/vite.config.ts`, `site/vite/plugins.ts`, `site/vite/plugins.test.ts`, `site/scripts/serve.mjs`, `site/README.md`, `site/404.html`, `site/src/not-found/main.tsx`, `site/src/shared/styles.css`, `site/src/shared/Shell.tsx`, `site/src/shared/load.tsx`, `site/src/shared/strings.ts`, `site/src/shared/strings.test.ts`, `site/public/`, `site/playwright.config.ts`, `site/e2e/not-found.spec.ts` | `cd site && npm run typecheck && npm test && npm run test:e2e` |
 | B | 0 | 8, 9 | `site/src/search/search.ts`, `site/src/search/search.test.ts`, `site/src/search/highlight.ts`, `site/src/search/highlight.test.ts`, `site/src/search/view.ts`, `site/src/search/view.test.ts` | `cd site && npm run typecheck && npm test` |
 | C | A, B | 10–12 | `site/index.html`, `site/src/catalog/main.tsx`, `site/src/catalog/CatalogPage.tsx`, `site/src/catalog/Card.tsx`, `site/src/catalog/Filters.tsx`, `site/src/catalog/Empty.tsx`, `site/src/catalog/catalog.css`, `site/e2e/catalog.spec.ts` | `cd site && npm run typecheck && npm test && npm run test:e2e -- catalog` |
 | D | A | 13–16 | `site/artifact.html`, `site/src/artifact/main.tsx`, `site/src/artifact/ArtifactPage.tsx`, `site/src/artifact/Markdown.tsx`, `site/src/artifact/links.ts`, `site/src/artifact/links.test.ts`, `site/src/artifact/Facts.tsx`, `site/src/artifact/Install.tsx`, `site/src/artifact/artifact.css`, `site/e2e/artifact.spec.ts` | `cd site && npm run typecheck && npm test && npm run test:e2e -- artifact` |
@@ -584,7 +645,7 @@ in two packages, and each package has its own worktree, branch and PR.
 | F | C, D, E | 18–20 | `site/e2e/journey.spec.ts`, `site/e2e/accessibility.spec.ts`, `site/e2e/limits.spec.ts`, `site/e2e/large-marketplace.ts`, `docs/SITE-SPEC.md`, `docs/SECURITY.md`, `AGENTS.md`, `CONTRIBUTING.md` | `cd site && npm run test:e2e` |
 | G | F | 21 | `README.md`, `LICENSE` | `node scripts/check.mjs --base origin/main` |
 
-Order: 0 → A and B → C, D and E → F → G. Package A has 13 files, more than the usual 10. They are small, and the server
+Order: 0 → A and B → C, D and E → F → G. Package A has 15 files, more than the usual 10. They are small, and the server
 cannot be tried without a page.
 
 A fix that F finds can touch files of C or D. This is safe, because both are finished then.
@@ -598,7 +659,7 @@ What each PR gives to try:
 | B | `npm test`: each search rule of the spec is a named test |
 | C | `npm run dev`: search and filter the sample. `npm run dev:real`: "No plugins yet." |
 | D | `npm run preview:sample`: open an artifact address directly |
-| E | The PR has the green check `build-site`. `publish` is skipped |
+| E | The PR shows `build-site` and `test-site` next to `validate`. `publish-site` is skipped |
 | F | The PR shows the accessibility and limit tests |
 | G | The new README on the branch |
 
@@ -648,10 +709,10 @@ Only the owner can do these. Do them in this order, after package F.
 4. Merge package G.
 5. **Make the repository public**: Settings → General → Danger Zone → Change visibility.
 6. **Turn on Pages**: Settings → Pages → Build and deployment → Source: **GitHub Actions**. Do it right after step 5.
-   A merge between the two steps gives a red `publish`.
-7. Start the workflow: Actions → `pages` → Run workflow, branch `main`.
+   A merge between the two steps gives a red `publish-site`.
+7. Start the workflow: Actions → `site` → Run workflow, branch `main`.
 8. Settings → Environments → `github-pages`: only `main` may deploy.
-9. Create the ruleset from `docs/SECURITY.md`, with the checks `validate` and `build-site`.
+9. Create the ruleset from `docs/SECURITY.md`, with the checks `validate`, `build-site` and `test-site`.
 10. Do the "Manual checks".
 
 ## Out of scope
