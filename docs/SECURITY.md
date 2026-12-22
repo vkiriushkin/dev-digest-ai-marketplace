@@ -9,9 +9,12 @@ on your own machine.
   If a plugin needs a secret, its README says which environment variable the user must set.
 - **Absolute paths**: `/Users/...`, `/home/...`, `C:\Users\...`. They show private data and do not work for other people.
 - **Hidden network calls**: if a hook or script sends data somewhere, the plugin's README says what and where.
+- **`allowed-tools` in a skill or a command**: Claude then uses these tools without asking the user. Look for it when you
+  copy a skill from another repository.
 - **Code downloaded at run time**: do not use `curl ... | sh` or an unpinned `npx` package.
 
-`scripts/check.mjs` finds common token formats, private keys, `.env` files and absolute home paths in `plugins/`.
+`scripts/check.mjs` finds common token formats, private keys, `.env` files and absolute home paths in `plugins/`,
+and `allowed-tools` in skills and commands.
 It cannot find everything, so the reviewer looks too.
 
 ## Report a problem
