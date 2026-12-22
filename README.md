@@ -1,7 +1,10 @@
 # dev-digest-ai-marketplace
 
-A private Claude Code plugin marketplace. A marketplace is a catalog of plugins.
+A public Claude Code plugin marketplace. A marketplace is a catalog of plugins.
 A plugin is a folder with skills, agents, hooks or MCP servers that installs as one unit.
+
+**Catalog site:** <https://vkiriushkin.github.io/dev-digest-ai-marketplace/>.
+Search all plugins, skills and agents there, and copy the install commands.
 
 ## Plugins
 
@@ -24,9 +27,8 @@ An arrow means "depends on". Claude Code installs the needed plugins automatical
 
 ## Install
 
-You need read access to this repository, and git credentials saved on your machine.
-Claude Code does not ask for a password here. To save the credentials, run
-`gh auth login`, then `gh auth setup-git`.
+You need Claude Code and git. The repository is public, so you do not need access rights.
+Run the first command once. Then install the plugins that you want.
 
 ```bash
 claude plugin marketplace add vkiriushkin/dev-digest-ai-marketplace
@@ -66,3 +68,9 @@ Then run `/reload-plugins` in an open session, or start a new one.
 ## Contribute
 
 Start with [CONTRIBUTING.md](CONTRIBUTING.md). It shows where files go and what to run.
+
+## Licence
+
+[MIT](LICENSE), except for the skills that come from other authors. Their sources and licences are in
+[THIRD-PARTY-NOTICES.md](plugins/engineering-paved-path/THIRD-PARTY-NOTICES.md). That page also names four
+skills whose origin is not recorded: the MIT licence of this repository does not cover them.
