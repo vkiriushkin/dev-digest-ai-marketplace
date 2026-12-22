@@ -1,6 +1,6 @@
 # Spec: Plugin structure (SDD Engineering and its dependencies)
 Spec ID: SPEC-02
-Status: draft
+Status: approved
 Supersedes: none
 
 ## Summary
@@ -27,8 +27,8 @@ Each skill and agent lives in **one** plugin. Other plugins call it by its full 
 - Goal: separate, reusable plugins for `researcher` and `architecture-reviewer` (request).
 - Goal: a clear place for each shared skill (request).
 - Goal: a README that explains how the SDD parts work together, and a file with versions and releases (request).
-- Non-goal: moving `pr-self-review` and its PR gate. The request does not name it (to confirm).
-- Non-goal: changing the `.claude/` folder of dev-digest. It keeps its own copies for now (to confirm).
+- Non-goal: moving `pr-self-review` and its PR gate. The request does not name it (confirmed with the approval).
+- Non-goal: changing the `.claude/` folder of dev-digest. It keeps its own copies for now (confirmed with the approval).
 
 ## Plugins and dependencies
 
