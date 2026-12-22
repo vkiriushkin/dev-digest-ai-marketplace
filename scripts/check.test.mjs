@@ -90,6 +90,15 @@ test('rejects names of one project, but not the marketplace name', (t) => {
   assert.match(checkFiles(root).join(), /README\.md:2: names one project/);
 });
 
+test('rejects skills and commands that approve their own tools', (t) => {
+  const root = marketplace(t);
+  write(root, 'plugins/demo/skills/a/SKILL.md', '---\nname: a\n---\nallowed-tools: in the body is fine\n');
+  assert.deepEqual(checkFiles(root), []);
+  write(root, 'plugins/demo/skills/a/SKILL.md', '---\nname: a\nallowed-tools: Bash\n---\n');
+  write(root, 'plugins/demo/commands/b.md', '---\nallowed-tools:\n  - Write\n---\n');
+  assert.equal(checkFiles(root).filter((e) => e.includes('remove "allowed-tools"')).length, 2);
+});
+
 test('requires a changelog section for the version', (t) => {
   const root = marketplace(t);
   write(root, 'plugins/demo/CHANGELOG.md', '# Changelog\n\n## 1.9.01\n');

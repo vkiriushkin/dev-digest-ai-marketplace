@@ -14,6 +14,9 @@ const MANIFEST = '.claude-plugin/plugin.json';
 // Claude Code drops these fields from plugin agents without a warning.
 const IGNORED_AGENT_FIELDS = /^(hooks|permissionMode|mcpServers|initialPrompt)\s*:/gm;
 
+// With this field, a skill or command uses the tools without asking the user.
+const PREAPPROVED_TOOLS = /^allowed-tools\s*:/m;
+
 // A folder without a manifest is allowed when its README has this line.
 const PLANNED = /^Status: planned$/m;
 const FORBIDDEN_CONTENT = [
@@ -41,6 +44,20 @@ function pluginDirs(root) {
 }
 
 export const isEnvFile = (name) => /^\.env($|\.)/.test(name) && name !== '.env.example';
+
+const frontmatterOf = (text) => text.match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? '';
+
+/** Skills and commands must not approve their own tools. */
+function checkPreapprovedTools(dir, path) {
+  return ['skills', 'commands'].flatMap((folder) => {
+    const root = join(path, folder);
+    if (!existsSync(root)) return [];
+    return readdirSync(root, { recursive: true })
+      .filter((f) => (folder === 'skills' ? /(^|[\\/])SKILL\.md$/ : /\.md$/).test(f))
+      .filter((f) => PREAPPROVED_TOOLS.test(frontmatterOf(readFileSync(join(root, f), 'utf8'))))
+      .map((f) => `${dir}/${folder}/${f}: remove "allowed-tools", it skips the permission question (see docs/SECURITY.md)`);
+  });
+}
 
 /** Secrets, absolute home paths and names of one project in a plugin folder. */
 function checkContent(dir, path) {
@@ -116,7 +133,7 @@ export function checkFiles(root) {
     else if (!readFileSync(changelog, 'utf8').split('\n').some((l) => l.startsWith(`## ${version} `) || l === `## ${version}`)) {
       errors.push(`${dir}: CHANGELOG.md has no section "## ${version}"`);
     }
-    errors.push(...checkGuardCopy(root, dir));
+    errors.push(...checkGuardCopy(root, dir), ...checkPreapprovedTools(dir, path));
     for (const dep of dependencies) {
       const depName = typeof dep === 'string' ? dep : dep.name;
       if (dep.marketplace || !plugins.some((p) => p.name === depName)) {
@@ -127,7 +144,7 @@ export function checkFiles(root) {
     const agents = join(path, 'agents');
     if (!existsSync(agents)) continue;
     for (const file of readdirSync(agents, { recursive: true }).filter((f) => f.endsWith('.md'))) {
-      const frontmatter = readFileSync(join(agents, file), 'utf8').match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? '';
+      const frontmatter = frontmatterOf(readFileSync(join(agents, file), 'utf8'));
       for (const [, field] of frontmatter.matchAll(IGNORED_AGENT_FIELDS)) {
         errors.push(`${dir}/agents/${file}: "${field}" does nothing in a plugin agent (see docs/PLUGIN-GUIDELINES.md)`);
       }
