@@ -1,0 +1,7 @@
+{
+  "name": "needs-others",
+  "version": "1.0.0",
+  "description": "Works together with the plugin simple-skill",
+  "author": { "name": "Sample owner" },
+  "dependencies": [{ "name": "simple-skill", "version": "^1.0.0" }]
+}

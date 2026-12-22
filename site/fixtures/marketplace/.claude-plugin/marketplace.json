@@ -1,0 +1,31 @@
+{
+  "name": "sample-marketplace",
+  "description": "Test data for the catalog site",
+  "owner": { "name": "Sample owner" },
+  "plugins": [
+    {
+      "name": "complete-tools",
+      "source": "./plugins/complete-tools",
+      "description": "Designs and checks database tables, with one of each kind of component",
+      "category": "database",
+      "tags": ["warehouse", "schema"]
+    },
+    {
+      "name": "simple-skill",
+      "source": "./plugins/simple-skill",
+      "description": "One small skill and nothing else"
+    },
+    {
+      "name": "needs-others",
+      "source": "./plugins/needs-others",
+      "description": "Works together with the plugin simple-skill",
+      "category": "writing"
+    },
+    {
+      "name": "untrusted-text",
+      "source": "./plugins/untrusted-text",
+      "description": "Text with <b>tags</b>, \"quotes\" & signs that must stay text",
+      "category": "security"
+    }
+  ]
+}

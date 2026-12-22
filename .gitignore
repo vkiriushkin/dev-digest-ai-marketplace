@@ -5,3 +5,7 @@ node_modules/
 .env.*
 !.env.example
 .claude/settings.local.json
+site/dist/
+site/dist-sample/
+site/test-results/
+site/playwright-report/

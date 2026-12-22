@@ -1,0 +1,38 @@
+{
+  "name": "dev-digest-ai-marketplace-site",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.15"
+  },
+  "scripts": {
+    "dev": "vite --mode sample",
+    "dev:real": "vite",
+    "build": "vite build",
+    "build:sample": "vite build --mode sample",
+    "preview": "npm run build && node scripts/serve.mjs dist",
+    "preview:sample": "npm run build:sample && node scripts/serve.mjs dist-sample",
+    "typecheck": "tsc",
+    "test": "node --test \"../scripts/{build-index,pages-workflow}.test.mjs\" \"{src,vite}/**/*.test.ts\"",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "5.3.2",
+    "@fontsource-variable/jetbrains-mono": "5.3.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-markdown": "10.1.0",
+    "remark-gfm": "4.0.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.1",
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.4.0",
+    "typescript": "7.1.2",
+    "vite": "8.4.5",
+    "yaml": "2.9.1"
+  }
+}

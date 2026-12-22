@@ -1,0 +1,27 @@
+{
+  "description": "Checks a file after each change",
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": ["${CLAUDE_PLUGIN_ROOT}/scripts/check-file.mjs", "--quiet"]
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "prompt",
+            "prompt": "Did the answer name each changed table?"
+          }
+        ]
+      }
+    ]
+  }
+}
