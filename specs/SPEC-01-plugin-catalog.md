@@ -1,6 +1,6 @@
 # Spec: Plugin catalog on GitHub Pages
 Spec ID: SPEC-01
-Status: approved
+Status: implemented
 Supersedes: none
 
 ## Problem and user
@@ -227,7 +227,7 @@ backend, so search runs in the visitor's browser.
 
 ## Open questions
 
-- [NEEDS CLARIFICATION: Which licence does the repository get when it becomes public? Without one, other people have no clear right to reuse the plugins.]
+None. The repository uses the MIT licence ([LICENSE](../LICENSE)).
 
 ## Planner notes (not requirements)
 

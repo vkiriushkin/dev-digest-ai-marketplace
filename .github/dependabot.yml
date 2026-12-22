@@ -7,6 +7,10 @@ updates:
     groups:
       site:
         patterns: ['*']
+    # The types must have the same major version as Node.js in `pages.yml`. Update both by hand.
+    ignore:
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
 
   - package-ecosystem: github-actions
     directory: /

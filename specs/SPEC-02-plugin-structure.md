@@ -220,7 +220,10 @@ Used as defaults, because the user started the work without another answer. Each
 - `brainstorm` is not in `research-tools`. It can come in version `1.1.0`.
 - `next-best-practices` is left out. Its source, [vercel-labs/next-skills](https://github.com/vercel-labs/next-skills), has no licence.
 
+Found later: `react-best-practices`, `react-testing-library`, `security` and `mermaid-diagram` come from
+[ai-agentic-engineering-neo/dev-digest](https://github.com/ai-agentic-engineering-neo/dev-digest) (MIT, Copyright (c) 2026 Ivan Lapa).
+All sources are in [THIRD-PARTY-NOTICES.md](../plugins/engineering-paved-path/THIRD-PARTY-NOTICES.md).
+
 Open:
 
-- [NEEDS CLARIFICATION: Where do `react-best-practices`, `react-testing-library`, `security` and `mermaid-diagram` come from? Their origin is not recorded. Find it before the repository becomes public.]
 - [NEEDS CLARIFICATION: The slides name a Next.js skill. Get permission for `next-best-practices`, or write our own?]
