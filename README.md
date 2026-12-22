@@ -72,5 +72,5 @@ Start with [CONTRIBUTING.md](CONTRIBUTING.md). It shows where files go and what 
 ## Licence
 
 [MIT](LICENSE), except for the skills that come from other authors. Their sources and licences are in
-[THIRD-PARTY-NOTICES.md](plugins/engineering-paved-path/THIRD-PARTY-NOTICES.md). That page also names four
-skills whose origin is not recorded: the MIT licence of this repository does not cover them.
+[THIRD-PARTY-NOTICES.md](plugins/engineering-paved-path/THIRD-PARTY-NOTICES.md). Keep their copyright lines when you
+copy these skills.
